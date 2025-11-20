@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send to Notes - Test Page</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1 {
+      color: #4F46E5;
+      border-bottom: 3px solid #4F46E5;
+      padding-bottom: 10px;
+    }
+    .test-section {
+      background: #F9FAFB;
+      border: 2px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .instructions {
+      background: #FFFBEB;
+      border-left: 4px solid #F59E0B;
+      padding: 15px;
+      margin: 20px 0;
+    }
+    .success {
+      background: #D1FAE5;
+      border-left: 4px solid #10B981;
+      padding: 15px;
+      margin: 20px 0;
+    }
+    code {
+      background: #1F2937;
+      color: #F9FAFB;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 Send to Notes - Test Page</h1>
+
+  <div class="instructions">
+    <h2>📋 How to Test</h2>
+    <ol>
+      <li>Make sure the extension is loaded in <code>chrome://extensions/</code></li>
+      <li>Check that "Developer mode" is ON</li>
+      <li>Refresh this page (F5)</li>
+      <li>Select any text below</li>
+      <li>Look for the "Save to Notes" button that should appear</li>
+    </ol>
+  </div>
+
+  <div class="test-section">
+    <h2>Test Area 1: Select This Text</h2>
+    <p>
+      This is a test paragraph for the Send to Notes extension. Try selecting this text
+      with your mouse. When you release the mouse button, a floating "Save to Notes" button
+      should appear near your cursor.
+    </p>
+    <p>
+      If you see the button, congratulations! The extension is working. Click the button
+      to save this text to your notes.
+    </p>
+  </div>
+
+  <div class="test-section">
+    <h2>Test Area 2: Another Sample</h2>
+    <p>
+      Here's another block of text you can try selecting. The extension should work
+      anywhere on this page. Select multiple paragraphs to test longer selections.
+    </p>
+    <p>
+      <strong>Pro tip:</strong> After saving some text, click the extension icon in your
+      browser toolbar to see your saved notes!
+    </p>
+  </div>
+
+  <div class="success" id="status" style="display: none;">
+    ✅ Extension is active and working!
+  </div>
+
+  <h2>🔍 Troubleshooting</h2>
+  <div class="test-section">
+    <h3>If nothing happens when you select text:</h3>
+    <ol>
+      <li><strong>Check browser console:</strong> Press F12, go to Console tab, look for errors</li>
+      <li><strong>Verify extension is loaded:</strong> Go to <code>chrome://extensions/</code></li>
+      <li><strong>Check extension status:</strong> Look for "Send to Notes" and ensure it's enabled</li>
+      <li><strong>Refresh the page:</strong> Content scripts need a page reload to activate</li>
+      <li><strong>Check permissions:</strong> Extension should have permission for this domain</li>
+    </ol>
+
+    <h3>Open Browser Console (F12) and check for:</h3>
+    <ul>
+      <li>Any red error messages</li>
+      <li>Messages from the extension</li>
+      <li>Content script loading confirmation</li>
+    </ul>
+  </div>
+
+  <h2>🎯 Testing on Real LLM Platforms</h2>
+  <div class="test-section">
+    <p>Once this test page works, try these real platforms:</p>
+    <ul>
+      <li><a href="https://chat.openai.com" target="_blank">ChatGPT</a> - Ask a question and capture the response</li>
+      <li><a href="https://claude.ai" target="_blank">Claude</a> - Chat and save responses</li>
+      <li><a href="https://gemini.google.com" target="_blank">Gemini</a> - Google's AI assistant</li>
+      <li><a href="https://copilot.microsoft.com" target="_blank">Copilot</a> - Microsoft's AI</li>
+      <li><a href="https://perplexity.ai" target="_blank">Perplexity</a> - AI search engine</li>
+    </ul>
+  </div>
+
+  <script>
+    // Check if extension is loaded by looking for injected styles
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const hasExtensionStyles = document.querySelector('style');
+        const statusDiv = document.getElementById('status');
+
+        // Try to detect if content script is loaded
+        console.log('🧪 Test page loaded. Extension should inject content script.');
+        console.log('📝 Select some text to test the capture feature.');
+      }, 1000);
+    });
+
+    // Log when text is selected
+    document.addEventListener('mouseup', () => {
+      const selection = window.getSelection();
+      if (selection && selection.toString().trim().length > 0) {
+        console.log('✓ Text selected:', selection.toString().substring(0, 50) + '...');
+        console.log('👀 Looking for "Save to Notes" button...');
+      }
+    });
+  </script>
+</body>
+</html>

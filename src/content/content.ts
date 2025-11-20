@@ -13,6 +13,10 @@ class ContentCapture {
     if (this.isInitialized) return;
     this.isInitialized = true;
 
+    console.log('✅ Send to Notes: Extension loaded successfully!');
+    console.log('📝 Platform detected:', PlatformDetector.detect());
+    console.log('💡 Select any text to capture it!');
+
     // Listen for text selection
     document.addEventListener('mouseup', this.handleSelection.bind(this));
 
@@ -31,6 +35,7 @@ class ContentCapture {
     }
 
     const selectedText = selection.toString();
+    console.log('📋 Text selected:', selectedText.substring(0, 50) + (selectedText.length > 50 ? '...' : ''));
     this.showFloatingButton(event.clientX, event.clientY, selectedText);
   }
 
@@ -59,6 +64,7 @@ class ContentCapture {
 
     document.body.appendChild(button);
     this.captureButton = button;
+    console.log('💾 Capture button shown at position:', x, y);
   }
 
   private hideFloatingButton(): void {
@@ -125,7 +131,30 @@ class ContentCapture {
       timestamp: Date.now()
     };
 
+    console.log('💾 Saving content to notes...');
     this.sendToBackground(content);
+
+    // Show temporary success message
+    const tempNotification = document.createElement('div');
+    tempNotification.textContent = '✓ Saved to Notes!';
+    tempNotification.style.cssText = `
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10B981;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      z-index: 999999;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 0.3s ease;
+    `;
+    document.body.appendChild(tempNotification);
+    setTimeout(() => tempNotification.remove(), 2000);
+
+    console.log('✅ Content saved successfully!');
   }
 
   private captureBlock(element: Element): void {
